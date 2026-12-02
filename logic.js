@@ -1,3 +1,7 @@
+
+
+console.log("gg")
+
 const pokemons = {
   pikachu: {
     name: "Pikachu",
@@ -26,11 +30,42 @@ const pokemons = {
   }
 };
 
+const pokemonDiv= document.querySelector("#pokemon-container")
+
+
+
 
 //A. BASIC VISULATIZATION
+Object.values(pokemons).forEach((nestedPokemonObject)=> {
+  const appendedDiv= document.createElement("div")
+  pokemonDiv.append(appendedDiv)
 
+  appendedDiv.innerHTML = `
+        <h2>${nestedPokemonObject.name} </h2>
+        <h4>${nestedPokemonObject.type} </h4>
+        <h4>${nestedPokemonObject.hp} </h4>
+      `
+
+      if (nestedPokemonObject.type==="Fire") {
+        appendedDiv.style.backgroundColor= "Red";
+      } else if (nestedPokemonObject.type==="Grass") {
+        appendedDiv.style.backgroundColor= "green";
+      } else if (nestedPokemonObject.type==="Water") {
+        appendedDiv.style.backgroundColor= "blue";
+      }
+})
+
+
+
+const searchBar =document.querySelector("#search")
 //B. SEARCH BAR
+searchBar.addEventListener("input", (event) => {
+  console.log(event.target.value)
+  let userSearchedPokemon = event.target.value
 
+  console.log(Object.values(pokemons).filter((item)=> item.name.toLowerCase().includes(userSearchedPokemon)))
+
+})
 //C. RENDER UI
 
 //CHALLENGES
